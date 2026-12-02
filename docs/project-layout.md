@@ -15,5 +15,7 @@ metadata:
 
 - Pushing: the Surface's gh/git account is shmupX and the device blocks switching to easierbycode. Working route (2026-11-27): `git bundle create` on the device, stage it, fetch into a cloud clone of easierbycode/dreamweaver (saved to project) and push from there; then `git update-ref refs/remotes/origin/main <sha>` on the device.
 - Story system: ReplicatedStorage.StoryData (sections per stage), ServerScriptService.StoryService (playBeforeStage) + StoryStarter, StarterPlayerScripts.StoryPlayer.
+- Story Editor: a local Studio plugin in plugins/StoryEditor.plugin.luau that edits StoryData visually (stages, sections, settings, live preview, Save writes the module back). Install with `powershell -ExecutionPolicy Bypass -File plugins\install.ps1`, then Plugins > DreamWeaver > Story Editor. Studio only picks up a reinstalled plugin after a restart.
+- Studio's command bar asks for confirmation (a "DangerousCommandDialog" that can render blank) when a command calls `:Destroy()`; set `.Parent = nil` instead in test commands.
 
 **How to apply:** In Studio via computer use, do NOT call open_application for Roblox Studio while a place is open — it launches a new instance and can open the place twice ("Multiple Sessions Detected"). Insert scripts via the command bar (it's multi-line; click Run, Enter adds a newline). Don't drag in the viewport to resize panels — it moves parts.
